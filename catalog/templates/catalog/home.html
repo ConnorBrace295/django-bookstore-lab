@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BookNest - Home</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: Georgia, 'Times New Roman', serif; color:#2b2b2b; background:#faf8f4; }
+  a { text-decoration:none; color:inherit; }
+
+  /* Header */
+  header { display:flex; justify-content:space-between; align-items:center;
+    padding:14px 24px; border-bottom:2px solid #222; background:#fff; flex-wrap:wrap; }
+  header .logo { font-size:1.4rem; font-weight:bold; letter-spacing:1px; }
+  header nav { display:flex; gap:20px; }
+  header nav a:hover { text-decoration:underline; }
+
+  /* Slider */
+  .slider { position:relative; margin:20px auto; max-width:1000px; background:#e9e4d8;
+    border:2px solid #222; height:220px; display:flex; align-items:center; justify-content:center;
+    font-size:1.1rem; color:#555; }
+  .slider .arrow { position:absolute; top:50%; transform:translateY(-50%); font-size:1.5rem; cursor:pointer; }
+  .slider .arrow.left { left:10px; }
+  .slider .arrow.right { right:10px; }
+  .dots { text-align:center; margin-top:8px; }
+  .dots span { display:inline-block; width:8px; height:8px; border-radius:50%; background:#999; margin:0 4px; }
+  .dots span.active { background:#222; }
+
+  section.container { max-width:1000px; margin:0 auto; padding:20px; }
+  h2.section-title { text-align:center; border-bottom:2px solid #222; padding-bottom:10px; margin-bottom:20px; }
+
+  /* Featured grid */
+  .featured-grid { display:grid; grid-template-columns:repeat(3, 1fr); gap:20px; }
+  @media (max-width: 700px) { .featured-grid { grid-template-columns:repeat(2, 1fr); } }
+
+  .book-card { border:1px solid #222; background:#fff; }
+  .book-cover-wrap { position:relative; }
+  .book-cover-wrap img { width:100%; height:180px; object-fit:cover; display:block; border-bottom:1px solid #222; }
+  .badge { position:absolute; top:8px; left:8px; background:#c0392b; color:#fff; font-size:0.7rem;
+    padding:3px 8px; border-radius:12px; text-transform:uppercase; letter-spacing:0.5px; }
+  .book-title { text-align:center; padding:10px; font-weight:bold; }
+
+  /* Book of the Day */
+  .botd { display:flex; gap:20px; border:2px solid #222; padding:16px; margin-top:10px; background:#fff; flex-wrap:wrap; }
+  .botd img { width:160px; height:200px; object-fit:cover; border:1px solid #222; }
+  .botd-info { flex:1; min-width:200px; }
+  .botd-info h3 { margin:0 0 6px 0; }
+  .botd-info .meta { color:#666; font-size:0.9rem; margin-bottom:10px; }
+
+  /* Footer */
+  footer { display:grid; grid-template-columns:repeat(3, 1fr); gap:20px; border-top:2px solid #222;
+    padding:24px; background:#fff; margin-top:30px; }
+  @media (max-width: 700px) { footer { grid-template-columns:1fr; } }
+  footer h4 { margin-top:0; border-bottom:1px solid #ccc; padding-bottom:6px; }
+  footer ul { list-style:none; padding:0; margin:0; }
+  footer li { margin-bottom:6px; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">BookNest</div>
+  <nav>
+    <a href="#">Home</a>
+    <a href="#">Books</a>
+    <a href="#">Categories</a>
+    <a href="#">About</a>
+    <a href="#">Contact</a>
+  </nav>
+</header>
+
+<div class="slider">
+  <span class="arrow left">&#10094;</span>
+  IMAGE SLIDER / CAROUSEL
+  <span class="arrow right">&#10095;</span>
+</div>
+<div class="dots">
+  <span class="active"></span><span></span><span></span><span></span>
+</div>
+
+<section class="container">
+  <h2 class="section-title">Featured Books</h2>
+  <div class="featured-grid">
+    {% for book in featured_books %}
+    <div class="book-card">
+      <div class="book-cover-wrap">
+        <span class="badge">{{ book.category }}</span>
+        <img src="{{ book.cover_photo.url }}" alt="{{ book.title }}">
+      </div>
+      <div class="book-title">{{ book.title }}</div>
+    </div>
+    {% empty %}
+    <p>No books yet - add some in the admin.</p>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="container">
+  <h2 class="section-title">Book of the Day</h2>
+  {% if book_of_the_day %}
+  <div class="botd">
+    <img src="{{ book_of_the_day.cover_photo.url }}" alt="{{ book_of_the_day.title }}">
+    <div class="botd-info">
+      <h3>{{ book_of_the_day.title }}</h3>
+      <div class="meta">Author: {{ book_of_the_day.author }} &nbsp;|&nbsp; Category: {{ book_of_the_day.category }}</div>
+      <p>{{ book_of_the_day.description }}</p>
+    </div>
+  </div>
+  {% else %}
+  <p>No book selected - add books in the admin.</p>
+  {% endif %}
+</section>
+
+<footer>
+  <div>
+    <h4>Contact</h4>
+    <ul>
+      <li>hello@booknest.pk</li>
+      <li>+12 300 000000</li>
+      <li>123 Book Street</li>
+    </ul>
+  </div>
+  <div>
+    <h4>Opening Times</h4>
+    <ul>
+      <li>Mon-Fri: 9-5</li>
+      <li>Saturday: 10-2</li>
+      <li>Sunday: Closed</li>
+    </ul>
+  </div>
+  <div>
+    <h4>Menu</h4>
+    <ul>
+      <li><a href="#">New Arrivals</a></li>
+      <li><a href="#">Categories</a></li>
+      <li><a href="#">My Account</a></li>
+      <li><a href="#">Help</a></li>
+    </ul>
+  </div>
+</footer>
+
+</body>
+</html>
